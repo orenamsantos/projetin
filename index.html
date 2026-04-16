@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desinx</title>
+  <meta name="description" content="Descubra por que seu corpo resiste a emagrecer e como inverter isso em 2 minutos.">
+  
+  <!-- Preconnect crítico — antes de qualquer coisa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- DNS Prefetch para domínios de analytics (não críticos) -->
+  <link rel="dns-prefetch" href="//www.googletagmanager.com">
+  <link rel="dns-prefetch" href="//www.clarity.ms">
+  <link rel="dns-prefetch" href="//analytics.tiktok.com">
+  <link rel="dns-prefetch" href="//echo.ticto.app">
+
+  <!-- Fonts: 1 request combinado + media=print trick para não bloquear render -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap">
+  </noscript>
+  
+  <!-- Preconnect para lib de telefone (carregada depois) -->
+  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <div class="quiz-container" id="app">
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-phase" data-phase="1">
+        <div class="progress-phase-label">Diagnóstico</div>
+        <div class="progress-phase-bar"></div>
+      </div>
+      <div class="progress-phase" data-phase="2">
+        <div class="progress-phase-label">Histórico</div>
+        <div class="progress-phase-bar"></div>
+      </div>
+      <div class="progress-phase" data-phase="3">
+        <div class="progress-phase-label">Calibração</div>
+        <div class="progress-phase-bar"></div>
+      </div>
+      <div class="progress-phase" data-phase="4">
+        <div class="progress-phase-label">Perfil</div>
+        <div class="progress-phase-bar"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Steps (rendered by JS) -->
+    <div id="stepsContainer" aria-live="polite"></div>
+
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Exit Intent Modal -->
+  <div class="exit-modal" id="exitModal">
+    <div class="exit-modal-content">
+      <button class="exit-close" onclick="closeExitModal()">×</button>
+      <div class="exit-icon">🎁</div>
+      <h2 class="exit-title">Você já está na metade da análise.</h2>
+      <p class="exit-desc">Faltam poucas perguntas pra montar seu protocolo personalizado. Se sair agora, vai precisar <strong>recomeçar do zero</strong>.</p>
+      <button class="btn-primary" onclick="acceptExitOffer()">Continuar minha análise →</button>
+      <button class="btn-text" onclick="closeExitModal()">Não, prefiro sair</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding:20px 16px;font-size:12px;color:#6B7280;margin-top:32px;border-top:1px solid #E5E7EB;">
+    <p style="margin-bottom:8px;font-size:11px">
+      <a href="politica.html" style="color:#0A7B83;text-decoration:none;border-bottom:1px solid rgba(10,123,131,0.3)">Política de Privacidade</a> · 
+      <a href="termos.html" style="color:#0A7B83;text-decoration:none;border-bottom:1px solid rgba(10,123,131,0.3)">Termos de Uso</a>
+    </p>
+    <p style="margin:0">© 2026 Protocolo Desinx. Todos os direitos reservados.</p>
+  </div>
+
+  <!-- App Logic -->
+  
+
+<!-- Ticto Echo -->
+<script defer src="https://echo.ticto.app/ticto-echo.min.js"></script>
+
+<!-- Analytics: carregados somente após LCP + idle — não impactam FCP/LCP -->
+
+  <script src="app.js"></script>
+</body>
+</html>
